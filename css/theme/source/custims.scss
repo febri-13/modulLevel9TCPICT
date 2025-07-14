@@ -1,0 +1,108 @@
+/*-- scss:defaults --*/
+
+// Import Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+@import url(' https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap');
+
+// Fonts
+$font-family-sans-serif: 'Inter', sans-serif !default;
+$code-font-family: 'Roboto Mono', monospace !default;
+
+// Color Scheme - Modern & Friendly
+$body-color: #2d3436 !default; // Dark Gray
+$body-bg: #f5f7fa !default; // Light Blue-Gray
+$link-color: #1e90ff !default; // Dodger Blue
+$selection-bg: rgba(30, 144, 255, 0.8) !default;
+
+// Heading Style
+$presentation-heading-font: 'Inter', sans-serif !default;
+$presentation-heading-text-transform: none !default;
+$presentation-h1-font-size: 3.2em !default;
+$presentation-h1-line-height: 1.1 !default;
+$presentation-h1-letter-spacing: -0.03em !default;
+$presentation-h1-text-shadow: none !default;
+
+// Overlay Elements (for dark slides)
+$overlayElementBgColor: 40, 40, 40 !default; // Dark charcoal
+$overlayElementFgColor: 245, 247, 250 !default; // Light gray-blue
+
+// Code blocks
+$code-block-bg: rgba(255, 255, 255, 0.8) !default;
+$code-block-border-radius: 8px !default;
+$code-block-padding: 1em !default;
+
+// Background Mixin
+@mixin bodyBackground() {
+  background: linear-gradient(to bottom right, #ffffff, #f0f4f8);
+}
+
+/*-- scss:components --*/
+
+// Slide Background
+.reveal section {
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  background-color: rgba(255, 255, 255, 0.9);
+  transition: all 0.3s ease-in-out;
+}
+
+// Hover effect on slide
+.reveal section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+// Heading Styles
+.reveal h1, .reveal h2, .reveal h3 {
+  font-weight: 700;
+  color: #2d3436;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5em;
+}
+
+.reveal h1 {
+  font-size: $presentation-h1-font-size;
+  text-shadow: $presentation-h1-text-shadow;
+}
+
+.reveal h2 {
+  font-size: 2.4em;
+}
+
+.reveal h3 {
+  font-size: 1.8em;
+}
+
+// Link style
+.reveal a {
+  color: $link-color;
+  text-decoration: underline;
+}
+
+.reveal a:hover {
+  color: darken($link-color, 10%);
+}
+
+// Code Block Styling
+.reveal pre code {
+  font-family: $code-font-family;
+  background-color: $code-block-bg;
+  border-radius: $code-block-border-radius;
+  padding: $code-block-padding;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+// Accent Colors for Computational Thinking elements
+.ct-accent {
+  color: #1e90ff;
+  font-weight: bold;
+}
+
+.ct-box {
+  background-color: rgba(30, 144, 255, 0.1);
+  border-left: 5px solid #1e90ff;
+  padding: 1em;
+  margin: 1em 0;
+  border-radius: 8px;
+}
